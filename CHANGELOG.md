@@ -2,6 +2,13 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.1.2] - 2026-11-28
+
+### Fixed
+
+- **A hung fetch can no longer kill the process before its timeout fires.** The timeout timer was `unref()`d. When it is the only live handle — exactly the case on a bare Linux CI runner — the event loop drains and the process exits with code 13 while the promise is still pending, which surfaces as `cancelledByParent` / `Promise resolution is still pending but the event loop has already resolved` and takes every later test in the same file down with it. The timer now holds the loop open, as a pending wait must.
+- **Regression test for the case that hid it.** `a hung fetch is bounded even when the timeout is the only live handle` re-runs the scenario inside a deliberately empty child process, so no ambient handle can mask the bug; reintroducing the `unref()` fails it with `exit=13`. Locally on Windows all 133 tests were green because the test runner kept other handles open — the defect only ever appeared on Linux.
+
 ## [0.1.1] - 2026-11-28
 
 ### Fixed

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 
 import { loadRegistry, searchEntries, findEntry } from '../lib/registry.js';
 
@@ -242,6 +243,50 @@ test('a hung fetch times out instead of hanging the caller', async (t) => {
   assert.ok(Date.now() - started < 5000, 'bounded by the timeout');
   assert.equal(reg.source, 'cache');
   assert.equal(reg.stale, true);
+});
+
+// The test above only passes on a machine that happens to have other handles
+// open (watching a directory, a warm fs pool, ...). On a bare Linux runner the
+// timeout timer can be the *only* thing keeping the loop alive — and if it is
+// unref'd the process dies with exit 13 while the promise is still pending,
+// which node:test reports as `cancelledByParent` and every later test in the
+// file inherits. Run the same scenario in a deliberately empty child process so
+// this regression can never hide behind ambient handles again.
+test('a hung fetch is bounded even when the timeout is the only live handle', async (t) => {
+  const dir = await makeDir(t);
+  await writeCacheFile(dir, HARNESS_CACHE, [entry('cached')], Date.now() / 1000 - 999_999);
+
+  const libUrl = new URL('../lib/registry.js', import.meta.url).href;
+  const script = `
+    import { loadRegistry } from ${JSON.stringify(libUrl)};
+    const t0 = Date.now();
+    const reg = await loadRegistry({
+      cacheDir: ${JSON.stringify(dir)},
+      fetchImpl: () => new Promise(() => {}),
+      timeoutMs: 50,
+    });
+    process.stdout.write(JSON.stringify({ ms: Date.now() - t0, source: reg.source, stale: reg.stale }));
+  `;
+
+  let out;
+  try {
+    out = execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+      encoding: 'utf8',
+      timeout: 30_000,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch (err) {
+    assert.fail(
+      `child process did not survive a hung fetch: exit=${err.status ?? 'killed'} ` +
+        `stderr=${String(err.stderr ?? '').trim().slice(0, 400)}`,
+    );
+  }
+
+  const res = JSON.parse(out);
+  assert.equal(res.source, 'cache', 'falls back to the stale cache');
+  assert.equal(res.stale, true);
+  assert.ok(res.ms >= 40, `the timeout must actually fire, waited ${res.ms}ms`);
+  assert.ok(res.ms < 25_000, `the timeout must be bounded, waited ${res.ms}ms`);
 });
 
 test('bundled snapshot is the last resort and keeps builtAt as fetchedAt', async (t) => {
