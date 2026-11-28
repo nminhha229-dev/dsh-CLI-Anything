@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Show runtime
+        run: node --version && npm --version
+
+      - name: Install (no deps expected)
+        run: npm install --no-audit --no-fund
+
+      - name: Syntax check every module
+        shell: bash
+        run: |
+          for f in lib/*.js; do
+            echo "checking $f"
+            node --check "$f"
+          done
+
+      - name: Unit tests
+        # No path argument: node discovers **/*.test.mjs itself. Passing a
+        # directory ("node --test test/") is treated as a single test file on
+        # Node >= 22 and fails with "test at test:1:1".
+        run: node --test
+
+      - name: Assert the manifest can be imported
+        run: |
+          node -e "import('./lib/index.js').then(m => { if (typeof m.apply !== 'function') { throw new Error('apply() missing'); } if (m.name !== 'dsh-cli-anything') { throw new Error('name export wrong'); } console.log('manifest ok'); })"
+
+      - name: Assert every tool definition is well-formed
+        run: node scripts/check-tools.mjs
+
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: npm pack must not fail
+        run: npm pack --dry-run

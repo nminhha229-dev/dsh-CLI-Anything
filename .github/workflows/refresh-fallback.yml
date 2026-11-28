@@ -1,0 +1,41 @@
+name: refresh-fallback
+
+# lib/fallback-registry.json is the plugin's offline catalogue. It ships with the
+# package, so it only ages when someone rebuilds it — and its whole job is to be
+# correct on a machine that cannot reach the network. Hence a clock.
+on:
+  schedule:
+    # Mondays, 03:12 UTC. Off the hour so it does not queue behind the crowd.
+    - cron: '12 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Refresh the snapshot
+        run: node scripts/refresh-fallback.mjs
+
+      - name: Confirm the file now matches the live registries
+        run: node scripts/refresh-fallback.mjs --check
+
+      - name: Commit when there is a diff
+        run: |
+          if git diff --quiet -- lib/fallback-registry.json; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/fallback-registry.json
+          git commit -m "chore: refresh the offline registry snapshot"
+          git push
