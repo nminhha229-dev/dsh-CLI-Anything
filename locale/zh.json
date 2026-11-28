@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CLI-Anything",
+    "description": "把 CLI-Hub 的目录变成六个 DSH 工具（list / search / info / install / run / status），模型调用结构化工具，而不是自己拼 shell 命令。和 cli-hub 本身的区别：info 和 status 会真去本机探测，告诉你这个 CLI 到底能不能在这台机器上跑（缺二进制、缺 API key、服务没起），而不是把 registry 里的 requires 字符串原样回显。list / search / info / status 不需要装任何东西，只有 install 和 run 才用得到 Python 和 git。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

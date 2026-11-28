@@ -1,0 +1,1 @@
+![A terminal feeding a marked-up catalog of CLIs on the left, and on the right the same catalog sorted into three groups — ready, blocked, not installed — with one row expanded into a tool call](preview.svg)

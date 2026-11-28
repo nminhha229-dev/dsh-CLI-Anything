@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img">
+  <!-- Left: a registry of CLIs, still just strings. -->
+  <rect x="32" y="60" width="216" height="180" rx="10" fill="#17191c"/>
+  <rect x="32" y="60" width="216" height="26" rx="10" fill="#232629"/>
+  <rect x="32" y="76" width="216" height="10" fill="#232629"/>
+  <circle cx="48" cy="73" r="4" fill="#3a3e43"/>
+  <circle cx="62" cy="73" r="4" fill="#3a3e43"/>
+  <circle cx="76" cy="73" r="4" fill="#3a3e43"/>
+  <!-- prompt glyph -->
+  <path d="M50 104 L66 116 L50 128" fill="none" stroke="#e8e6e2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="74" y="122" width="26" height="4" rx="2" fill="#e8e6e2"/>
+  <!-- registry rows, unlabelled bars -->
+  <rect x="50" y="148" width="120" height="6" rx="3" fill="#4a4f55"/>
+  <rect x="50" y="164" width="164" height="6" rx="3" fill="#4a4f55"/>
+  <rect x="50" y="180" width="96" height="6" rx="3" fill="#4a4f55"/>
+  <rect x="50" y="196" width="140" height="6" rx="3" fill="#4a4f55"/>
+  <rect x="50" y="212" width="72" height="6" rx="3" fill="#4a4f55"/>
+
+  <!-- arrow -->
+  <path d="M258 150 L282 150" stroke="#8a857e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M274 142 L284 150 L274 158" fill="none" stroke="#8a857e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: the same catalog, probed and grouped. -->
+  <!-- group 1: ready -->
+  <rect x="296" y="60" width="312" height="76" rx="8" fill="#ffffff" stroke="#e2ded7" stroke-width="1.5"/>
+  <circle cx="316" cy="82" r="5" fill="#c2613a"/>
+  <rect x="332" y="78" width="96" height="8" rx="4" fill="#2f3236"/>
+  <rect x="332" y="94" width="170" height="6" rx="3" fill="#b6b1a9"/>
+  <rect x="332" y="110" width="232" height="6" rx="3" fill="#d8d3cc"/>
+  <rect x="520" y="76" width="72" height="12" rx="6" fill="#f0ece6"/>
+
+  <!-- group 2: installed but blocked -->
+  <rect x="296" y="146" width="312" height="60" rx="8" fill="#ffffff" stroke="#e2ded7" stroke-width="1.5"/>
+  <circle cx="316" cy="168" r="5" fill="none" stroke="#8a857e" stroke-width="2.5"/>
+  <rect x="332" y="164" width="72" height="8" rx="4" fill="#6b6f75"/>
+  <rect x="332" y="184" width="196" height="6" rx="3" fill="#cfcac2"/>
+  <rect x="520" y="162" width="72" height="12" rx="6" fill="#f0ece6"/>
+
+  <!-- group 3: not installed -->
+  <rect x="296" y="216" width="312" height="44" rx="8" fill="#faf8f4" stroke="#e8e4dd" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <circle cx="316" cy="238" r="5" fill="none" stroke="#bdb8b0" stroke-width="2"/>
+  <rect x="332" y="234" width="104" height="8" rx="4" fill="#bdb8b0"/>
+  <rect x="520" y="232" width="72" height="12" rx="6" fill="#eeeae3"/>
+</svg>

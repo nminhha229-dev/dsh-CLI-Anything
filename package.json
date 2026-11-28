@@ -1,0 +1,58 @@
+{
+  "name": "dsh-cli-anything",
+  "version": "0.1.1",
+  "description": "CLI-Anything for DeepSeek Harness: registers the cli-hub registry as structured DSH tools, and probes whether a harness is actually usable on this machine.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "ARCHITECTURE.md",
+    "README.md",
+    "README_CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cli-anything",
+    "cli-hub",
+    "agent-native",
+    "agent-skill",
+    "cli"
+  ],
+  "license": "Apache-2.0",
+  "author": "nminhha229-dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nminhha229-dev/dsh-CLI-Anything.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nminhha229-dev/dsh-CLI-Anything/issues"
+  },
+  "homepage": "https://github.com/nminhha229-dev/dsh-CLI-Anything#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

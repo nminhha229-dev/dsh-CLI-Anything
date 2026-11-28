@@ -1,0 +1,25 @@
+# dsh-cli-anything: bundled into a DSH profile.
+#
+# The `name` below points at this package's root export (lib/index.js), whose
+# `apply(ctx, config)` registers the cli_anything_* tools on the host.
+#
+# Every value here is a default; override it in the profile's own config if you
+# need a different cli-hub location or a shorter timeout.
+- insert:
+    - id: cli-anything
+      name: 'dsh-cli-anything'
+      config:
+        # '' = resolve cli-hub from PATH (and the usual python Scripts dirs).
+        cliHubPath: ''
+        # '' = resolve python from PATH.
+        pythonPath: ''
+        # How long a registry cache is considered fresh. Upstream uses 1h.
+        registryTtlMs: 3600000
+        # Default cap for cli_anything_run. Individual calls may lower it.
+        defaultTimeoutMs: 120000
+        # Per-stream cap for captured output, kept from the tail.
+        maxOutputBytes: 16384
+# The SKILL.md in this package is published to <dshHome>/skills at apply()
+# time (see lib/index.js). Configuring a second filesystem provider here does
+# not work: customSkillDirs is resolved against the host's cwd, not this
+# package, so the relative path matches nothing.

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CLI-Anything",
+    "description": "Turns the CLI-Hub catalog into six DSH tools — list, search, info, install, run, status — so a model calls a typed tool instead of guessing shell commands. The difference from cli-hub itself: info and status probe this machine and report whether a CLI can actually run here (missing binary, missing API key, service not listening), instead of echoing the registry's requires string back at you. List, search, info and status need nothing installed; install and run are where Python and git matter.",
+    "detail": "docs/DETAIL.md"
+  }
+}

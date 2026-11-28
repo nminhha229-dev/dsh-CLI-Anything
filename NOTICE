@@ -1,0 +1,32 @@
+dsh-cli-anything
+Copyright 2026
+
+This package is a DeepSeek Harness host adapter for CLI-Anything.
+
+Upstream: CLI-Anything (https://github.com/HKUDS/CLI-Anything)
+Upstream license: Apache License 2.0
+Upstream copyright: HKUDS, The University of Hong Kong
+
+What this package adds (all original, none derived from upstream source):
+  - lib/registry.js : reads the same registry.json / public_registry.json that
+    cli-hub consumes, and the same ~/.cli-hub cache files, so both tools agree
+    on what exists. Written from scratch in JavaScript; no Python is imported.
+  - lib/detect.js   : probes the local machine. This does not exist upstream —
+    cli-hub echoes the `requires` string, this package tests it.
+  - lib/runner.js   : a no-shell subprocess wrapper with timeout and tail
+    truncation.
+  - lib/tools.js    : six DSH tools (cli_anything_list / search / info /
+    install / run / status).
+  - skills/cli-anything/SKILL.md : guidance for the 7-phase harness build, which
+    points at upstream documentation rather than restating it.
+
+What this package does NOT do:
+  - It does not vendor, modify, or reimplement any upstream file.
+  - It does not ship any harness. Harnesses are installed by upstream's own
+    install_cmd and are byte-identical to what any other supported host gets.
+  - The registry data it reads is upstream's, fetched at runtime, not bundled
+    beyond a cache snapshot used when the network is unavailable.
+
+Apache License 2.0 Section 4(b) requires modified files to carry prominent
+notices. There are no modified upstream files: this is an additive adapter and
+a separate work. The Apache-2.0 text in LICENSE is reproduced unmodified.
